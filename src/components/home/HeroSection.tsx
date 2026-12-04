@@ -94,8 +94,11 @@ export default function HeroSection({ banners }: { banners: StoreBanner[] }) {
       {/* Legibility scrim (darkens the left where the text sits) */}
       <div className="absolute inset-0 z-0 bg-gradient-to-r from-ink/55 via-ink/25 to-transparent" />
 
-      {/* Text — re-keyed per slide so the copy transitions with the image. */}
-      <div className="relative z-10 h-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-16 flex items-end pb-20 sm:items-center sm:pb-0">
+      {/* Text — re-keyed per slide so the copy transitions with the image.
+          Phones: heading at the top under the header, button at the bottom,
+          leaving the people in the photograph clear. From `sm` up: one block,
+          vertically centred. */}
+      <div className="relative z-10 h-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-16 flex pt-20 pb-15 sm:items-center sm:pt-0 sm:pb-0">
         <motion.div
           key={index}
           // Fixed `y` keeps server and client markup identical; the root
@@ -103,7 +106,7 @@ export default function HeroSection({ banners }: { banners: StoreBanner[] }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease }}
-          className="max-w-2xl"
+          className="max-w-2xl flex flex-col sm:block"
         >
           {heroEyebrow && <p className="eyebrow mb-6 text-ivory/85">{heroEyebrow}</p>}
           {heroTitle && (
@@ -111,8 +114,9 @@ export default function HeroSection({ banners }: { banners: StoreBanner[] }) {
               {heroTitle}
             </h1>
           )}
+          {/* Phones: the button at 73% (10% smaller, three times), held at its bottom-left corner. */}
           {ctaLabel && ctaHref && (
-            <div className="mt-10">
+            <div className="mt-auto pt-6 origin-bottom-left scale-73 sm:mt-10 sm:pt-0 sm:scale-100">
               <ButtonLink href={ctaHref} variant="solid-ivory">
                 {ctaLabel}
               </ButtonLink>
