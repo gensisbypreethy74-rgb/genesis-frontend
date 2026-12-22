@@ -48,7 +48,7 @@ export default function Footer() {
     {
       title: "Socials",
       links: [
-        { label: "Instagram", href: "https://www.instagram.com/genesis.bypreethy/", external: true },
+        { label: "Instagram", href: "https://www.instagram.com/genesisbypreethy?lqvp=MXU3N2t1em1mazB6OQ==", external: true },
       ],
     },
   ];
